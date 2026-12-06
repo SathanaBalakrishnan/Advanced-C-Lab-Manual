@@ -1,9 +1,9 @@
-EXP NO:1 C PROGRAM FOR ARRAY OF STRUCTURE TO CHECK ELIGIBILITY FOR THE VACCINE.
+# EXP NO:1 C PROGRAM FOR ARRAY OF STRUCTURE TO CHECK ELIGIBILITY FOR THE VACCINE.
 
-Aim:
+## Aim:
 To write a C program for array of structure to check eligibility for the vaccine person age above 6 years of age.
 
-Algorithm:
+## Algorithm:
 1.	Declare structure eligible with age (integer) and n (character array)
 2.	Declare variable e of type eligible
 3.	Input age and name using scanf, store in e
@@ -14,26 +14,67 @@ Else
 5.	Print details (e.age, e.n)
 6.	Return 0
  
-Program:
+## Program:
+```
+#include <stdio.h>
 
-//type your code here
+struct Person
+{
+    char name[50];
+    int age;
+};
 
+int main()
+{
+    struct Person p[10];
+    int n, i;
 
-Output:
+    printf("Enter the number of persons: ");
+    scanf("%d", &n);
 
-//paste your output here
+    for(i = 0; i < n; i++)
+    {
+        printf("\nEnter name: ");
+        scanf("%s", p[i].name);
 
+        printf("Enter age: ");
+        scanf("%d", &p[i].age);
+    }
 
-Result:
+    printf("\n--- Vaccine Eligibility ---\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("\nName: %s", p[i].name);
+        printf("\nAge: %d", p[i].age);
+
+        if(p[i].age > 6)
+        {
+            printf("\nEligible for Vaccine\n");
+        }
+        else
+        {
+            printf("\nNot Eligible for Vaccine\n");
+        }
+    }
+
+    return 0;
+}
+```
+## Output:
+
+<img width="621" height="590" alt="Screenshot 2026-12-06 215051" src="https://github.com/user-attachments/assets/16ab2fa0-61d5-470f-b852-e606d6459b97" />
+
+## Result:
 Thus, the program is verified successfully. 
 
 
 
-EXP NO:2 C PROGRAM FOR PASSING STRUCTURES AS FUNCTION ARGUMENTS AND RETURNING A STRUCTURE FROM A FUNCTION
-Aim:
+# EXP NO:2 C PROGRAM FOR PASSING STRUCTURES AS FUNCTION ARGUMENTS AND RETURNING A STRUCTURE FROM A FUNCTION
+## Aim:
 To write a C program for passing structure as function and returning a structure from a function
 
-Algorithm:
+## Algorithm:
 1.	Define structure numbers with members a and b.
 2.	Declare variable n of type numbers.
 3.	Prompt the user to enter values for a and b.
@@ -42,32 +83,66 @@ Algorithm:
 6.	Print the result returned by the add function.
 7.	Return 0
  
-Program:
+## Program:
+```
+#include <stdio.h>
 
-//type your code here
+struct Student
+{
+    int rollno;
+    char name[50];
+    float mark;
+};
 
+struct Student getData()
+{
+    struct Student s;
 
+    printf("Enter Roll Number: ");
+    scanf("%d", &s.rollno);
 
+    printf("Enter Name: ");
+    scanf("%s", s.name);
 
-Output:
+    printf("Enter Mark: ");
+    scanf("%f", &s.mark);
 
+    return s;
+}
 
-//paste your output here
+void display(struct Student s)
+{
+    printf("\n--- Student Details ---\n");
+    printf("Roll Number: %d\n", s.rollno);
+    printf("Name: %s\n", s.name);
+    printf("Mark: %.2f\n", s.mark);
+}
 
+int main()
+{
+    struct Student s1;
 
+    s1 = getData();
+    display(s1);
 
+    return 0;
+}
 
-Result:
+```
+## Output:
+<img width="437" height="410" alt="Screenshot 2026-12-06 215146" src="https://github.com/user-attachments/assets/4a1a373f-231b-4827-a9d6-0a66bcd6c49c" />
+
+## Result:
 Thus, the program is verified successfully
 
 
  
-EXP.NO:3 C PROGRAM TO READ A FILE NAME FROM USER AND WRITE THAT FILE USING FOPEN()
+# EXP.NO:3 C PROGRAM TO READ A FILE NAME FROM USER AND WRITE THAT FILE USING FOPEN()
 
-Aim:
+## Aim:
 To write a C program to read a file name from user
 
-Algorithm:
+## Algorithm:
 1.	Include the necessary header file stdio.h.
 2.	Begin the main function.
 3.	Declare a file pointer p.
@@ -84,37 +159,53 @@ Use scanf to input the file name into the name array.
 4.	End the main function.
 5.	Return 0 to indicate successful program execution.
  
-Program:
+## Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    FILE *fp;
+    char filename[100];
+    char text[200];
+
+    printf("Enter file name: ");
+    scanf("%s", filename);
+
+    fp = fopen(filename, "w");
+
+    if(fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+
+    printf("Enter text to write into the file: ");
+    scanf(" %[^\n]", text);
+
+    fprintf(fp, "%s", text);
+
+    fclose(fp);
+
+    printf("File written successfully");
+
+    return 0;
+}
+```
+## Output:
+
+<img width="585" height="280" alt="Screenshot 2026-12-06 215301" src="https://github.com/user-attachments/assets/093a3ae6-bde4-48d8-aaba-fc0c007233d8" />
 
 
-
-
-Output:
-
-
-//paste your output here
-
-
-
-
-
-
-
-
-
-
-
-Result:
+## Result:
 Thus, the program is verified successfully
  
 
 
-EXP NO:4   PROGRAM TO READ A FILE NAME FROM USER, WRITE THAT FILE AND INSERT TEXT IN TO THAT FILE
-Aim:
+# EXP NO:4   PROGRAM TO READ A FILE NAME FROM USER, WRITE THAT FILE AND INSERT TEXT IN TO THAT FILE
+## Aim:
 To write a C program to read, a file and insert text in that file
-Algorithm:
+## Algorithm:
 1.	Include the necessary header file stdio.h.
 2.	Begin the main function.
 3.	Declare a file pointer p.
@@ -131,34 +222,54 @@ Use scanf to input the file name into the name array and the number of strings i
 4.	End the main function.
 5.	Return 0 to indicate successful program execution.
  
-Program:
+## Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    FILE *fp;
+    char filename[100];
+    char text[200];
 
+    printf("Enter file name: ");
+    scanf("%s", filename);
 
+    fp = fopen(filename, "w");
 
+    if(fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
 
-Output:
+    printf("Enter text to insert into the file: ");
+    scanf(" %[^\n]", text);
 
+    fprintf(fp, "%s", text);
 
-//paste your output here
+    fclose(fp);
 
+    printf("Text inserted successfully");
 
+    return 0;
+}
+```
+## Output:
 
+<img width="612" height="290" alt="Screenshot 2026-12-06 215410" src="https://github.com/user-attachments/assets/a4f2bac2-2162-46f0-9764-e7f355b83d04" />
 
-
-
-Result:
+## Result:
 Thus, the program is verified successfully
 
 
 
-Ex No 5 : C PROGRAM TO DISPLAY STUDENT DETAILS USING STRUCTURE
+# Ex No 5 : C PROGRAM TO DISPLAY STUDENT DETAILS USING STRUCTURE
 
-Aim:
+## Aim:
 The aim of this program is to dynamically allocate memory to store information about multiple subjects (name and marks), input the details for each subject, and then display the stored information. Finally, it frees the allocated memory to prevent memory leaks.
 
-Algorithm:
+## Algorithm:
 1.Input the number of subjects.
 
 2.Read the integer value n from the user, which represents the number of subjects.
@@ -185,22 +296,64 @@ Algorithm:
 
 13.End the program by returning 0.
 
-Program:
+## Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Student
+{
+    char name[50];
+    int rollno;
+    float marks;
+};
 
+int main()
+{
+    struct Student *s;
+    int n, i;
 
+    printf("Enter number of students: ");
+    scanf("%d", &n);
 
+    s = (struct Student *)malloc(n * sizeof(struct Student));
 
-Output:
+    if(s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
 
+    for(i = 0; i < n; i++)
+    {
+        printf("\nEnter details of student %d\n", i + 1);
 
-//paste your output here
+        printf("Enter name: ");
+        scanf("%s", s[i].name);
 
+        printf("Enter roll number: ");
+        scanf("%d", &s[i].rollno);
 
+        printf("Enter marks: ");
+        scanf("%f", &s[i].marks);
+    }
 
+    printf("\n--- Student Details ---\n");
 
+    for(i = 0; i < n; i++)
+    {
+        printf("\nName: %s", s[i].name);
+        printf("\nRoll Number: %d", s[i].rollno);
+        printf("\nMarks: %.2f\n", s[i].marks);
+    }
 
+    free(s);
 
-Result:
+    return 0;
+}
+```
+## Output:
+<img width="547" height="460" alt="image" src="https://github.com/user-attachments/assets/42d61f1f-3c07-4e51-9e55-fee83aea1030" />
+
+## Result:
 Thus, the program is verified successfully
